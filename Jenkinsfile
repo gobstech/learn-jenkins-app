@@ -24,8 +24,11 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                    echo "Test stage"
-                    grep "html" build/index.html
+                    // Solution below:
+                    // echo "Test stage"
+                    // grep "html" build/index.html
+                    test -f build/index.html
+                    npm test
                 '''
             }
         }
