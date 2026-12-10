@@ -25,7 +25,7 @@ pipeline {
             steps {
                 sh '''
                     echo "Test stage"
-                    grep index.html
+                    grep "html" build/index.html
                 '''
             }
         }
