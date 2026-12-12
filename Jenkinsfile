@@ -4,7 +4,7 @@ pipeline {
     environment {
         NETLIFY_SITE_ID = '7b4b5996-f80a-4c7e-a993-2bff006ab87b'
         NETLIFY_AUTH_TOKEN = credentials('netlify-token')
-        REACT_APP_VERSION = '1.2.3'
+        REACT_APP_VERSION = "1.0.$BUILD_ID"
     }
 
     stages {
