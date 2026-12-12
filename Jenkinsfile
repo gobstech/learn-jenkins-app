@@ -17,7 +17,6 @@ pipeline {
             }
             steps {
                 sh '''
-                    echo "Small change"
                     ls -la
                     node --version
                     npm --version
@@ -28,7 +27,7 @@ pipeline {
             }
         }
 
-        stage('Run Tests') {
+        stage('Tests') {
             parallel {
                 stage('Unit tests') {
                     agent {
@@ -83,6 +82,7 @@ pipeline {
                     reuseNode true
                 }
             }
+            
             steps {
                 sh '''
                     npm install netlify-cli@20.1.1 node-jq
@@ -130,7 +130,7 @@ pipeline {
             }
         }
 
-        stage('Prod E2E') {
+        stage('Deploy Prod') {
             agent {
                 docker {
                     image 'mcr.microsoft.com/playwright:v1.65.2-noble'
@@ -144,9 +144,16 @@ pipeline {
 
             steps {
                 sh '''
+                    node --version
+                    npm install netlify-cli@20.1.1
+                    node_modules/.bin/netlify --version
+                    echo "Deploying to staging. Project ID: $NETLIFY_SITE_ID"
+                    node_modules/.bin/netlify status
+                    node_modules/.bin/netlify deploy --dir=build --prod
                     npx playwright test --reporter=html
                 '''
             }
+
             post {
                 always {
                     publishHTML([allowMissing: false, alwaysLinkToLastBuild: false, icon: '', keepAll: false, reportDir: 'playwright-report', reportFiles: 'index.html', reportName: 'Prod E2E', reportTitles: '', useWrapperFileDirectly: true])
